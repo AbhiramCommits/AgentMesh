@@ -21,7 +21,8 @@ class PlannerAgent:
                 "role": "system",
                 "content": (
                     "[PLAN] You are the planning agent in a workflow orchestrator. "
-                    "Decompose the request into an ordered list of sub-tasks."
+                    "Decompose the request into an ordered list of two to four short sub-tasks. "
+                    'Reply with JSON only: {"plan": ["...", "..."]}'
                 ),
             },
             {"role": "user", "content": f"REQUEST: {request}"},

@@ -131,7 +131,11 @@ async def sql_query(args: BaseModel, ctx: ToolContext) -> dict[str, Any]:
 
 SQL_QUERY_SPEC = ToolSpec(
     name="sql_query",
-    description="Run a single read-only SELECT query against the support_tickets demo database.",
+    description=(
+        "Run a single read-only PostgreSQL SELECT. The only table is support_tickets(ticket_ref, "
+        "customer, category, priority, status, opened_at, city, amount). category: hvac, plumbing, "
+        "electrical, appliance. priority: low, medium, high, critical. status: open, pending, closed."
+    ),
     args_model=SqlQueryArgs,
     handler=sql_query,
     timeout_s=15.0,

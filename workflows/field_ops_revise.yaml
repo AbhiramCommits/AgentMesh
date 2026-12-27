@@ -9,7 +9,7 @@ nodes:
     capability: plan
     description: Decompose the request into an ordered plan.
     agent: planner
-    models: [fake-model, fake-model-alt]
+    models: [default, fallback]
     retry:
       max_attempts: 2
       backoff_base_s: 0.01
@@ -33,7 +33,7 @@ nodes:
     capability: analyze
     description: Analyze with tools and draft a grounded answer.
     agent: analyst
-    models: [fake-model, fake-model-alt]
+    models: [default, fallback]
     retry:
       max_attempts: 3
       backoff_base_s: 0.01
@@ -60,7 +60,7 @@ nodes:
     capability: analyze
     description: Tighten the revised answer before summarization.
     agent: analyst
-    models: [fake-model, fake-model-alt]
+    models: [default, fallback]
     retry:
       max_attempts: 2
       backoff_base_s: 0.01

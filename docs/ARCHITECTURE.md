@@ -69,7 +69,7 @@ nodes:
     capability: plan       # required; supervisor routes by capability
     agent: planner         # optional; prefer this agent for the node
     description: "..."     # optional
-    models: [fake-model, fake-model-alt]   # optional; fallback model routing
+    models: [default, fallback]   # optional; names from AGENTMESH_MODEL and AGENTMESH_FALLBACK_MODEL
     next: [retrieve]       # unconditional successor(s)
     conditional:           # verdict-keyed successors (verifier branches)
       pass: end            # "end"/"__end__"/"$end"/"" finish the run

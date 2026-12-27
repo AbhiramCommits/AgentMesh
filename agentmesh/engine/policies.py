@@ -113,7 +113,7 @@ async def execute_node_with_recovery(
 ) -> NodeOutcome:
     """Execute a node with retries, fallback models, compensation, and escalation."""
 
-    models = node.models or [runtime.default_model]
+    models = runtime.model_names(node.models)
     max_attempts = node.retry.max_attempts
     last_error: Exception | None = None
     last_step_id: uuid.UUID | None = None
@@ -160,6 +160,17 @@ async def execute_node_with_recovery(
             await runtime.health.record(agent.name, ok=False, latency_ms=result.latency_ms)
             await asyncio.sleep(compute_backoff(node, attempt))
             continue
+
+        if result.verdict == "fail" and node.on_failure == "escalate":
+            last_error = None
+            await st.finish_step(
+                step_id,
+                agent_name=agent.name,
+                result=result,
+                error="verifier returned fail on the last attempt",
+                status=StepStatus.FAILED,
+            )
+            break
 
         await st.finish_step(step_id, agent_name=agent.name, result=result)
         await runtime.health.record(agent.name, ok=True, latency_ms=result.latency_ms)

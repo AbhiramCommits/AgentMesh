@@ -7,11 +7,12 @@ returns a stable, structured response, so the whole repo runs without an API key
 
 from __future__ import annotations
 
+import json
 from typing import Any, Protocol
 
 from pydantic import BaseModel, Field
 
-ChatMessage = dict[str, str]
+ChatMessage = dict[str, Any]
 
 
 class ModelResponse(BaseModel):
@@ -21,6 +22,7 @@ class ModelResponse(BaseModel):
     model: str = "fake"
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    cached_tokens: int = 0
     tool_calls: list[dict[str, Any]] = Field(default_factory=list)
 
 
@@ -84,8 +86,6 @@ class FakeModelProvider:
                 "Draft an answer grounded in the evidence",
                 "Verify the draft against the evidence",
             ]
-            import json
-
             return self._respond(json.dumps({"plan": steps, "request": request}))
 
         if "[ANALYZE]" in blob:
@@ -109,8 +109,6 @@ class FakeModelProvider:
             )
 
         if "[VERIFY]" in blob:
-            import json
-
             revise_once = "revise_once" in blob
             revision = _int_after(blob, "revision_index:", 0)
             if revise_once and revision == 0:
@@ -156,11 +154,14 @@ def _int_after(blob: str, marker: str, default: int) -> int:
 class OpenAIProvider:
     """OpenAI-compatible chat provider (works with any compatible endpoint)."""
 
-    def __init__(self, api_key: str, base_url: str, model: str) -> None:
+    def __init__(
+        self, api_key: str, base_url: str, model: str, extra_body: dict[str, Any] | None = None
+    ) -> None:
         from openai import AsyncOpenAI
 
         self._client = AsyncOpenAI(api_key=api_key or "not-needed", base_url=base_url)
         self.model = model
+        self.extra_body = extra_body
 
     async def complete(
         self,
@@ -179,6 +180,8 @@ class OpenAIProvider:
         }
         if max_tokens is not None:
             kwargs["max_tokens"] = max_tokens
+        if self.extra_body:
+            kwargs["extra_body"] = self.extra_body
         if tools:
             kwargs["tools"] = [
                 {
@@ -196,18 +199,18 @@ class OpenAIProvider:
         choice = completion.choices[0].message
         calls: list[dict[str, Any]] = []
         for call in choice.tool_calls or []:
-            import json
-
             try:
                 arguments = json.loads(call.function.arguments or "{}")
             except json.JSONDecodeError:
                 arguments = {}
             calls.append({"id": call.id, "name": call.function.name, "arguments": arguments})
         usage = completion.usage
+        details = getattr(usage, "prompt_tokens_details", None)
         return ModelResponse(
             text=choice.content or "",
             model=chosen,
             prompt_tokens=getattr(usage, "prompt_tokens", 0) if usage else 0,
             completion_tokens=getattr(usage, "completion_tokens", 0) if usage else 0,
+            cached_tokens=getattr(details, "cached_tokens", 0) or 0,
             tool_calls=calls,
         )

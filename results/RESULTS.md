@@ -1,13 +1,13 @@
 # AgentMesh Benchmark Results
 
-_Generated 2026-10-12T17:33:33.046548+00:00._
+_Generated 2026-12-27T19:45:36.311923+00:00._
 
 ## Environment
 
-- Platform: macOS-27.0.1-arm64-arm-64bit
+- Platform: macOS-27.2.1-arm64-arm-64bit
 - CPU: arm (8 cores)
-- Python: 3.11.14
-- Postgres: PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+- Python: 3.12.12
+- Postgres: PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit
 - Provider: fake (deterministic, offline)
 - Config: runs=200, recovery=100, policies=60, quick=False
 
@@ -15,9 +15,9 @@ _Generated 2026-10-12T17:33:33.046548+00:00._
 
 | Concurrency | Runs | Wall (s) | Runs/sec | p50 (ms) | p95 (ms) | p99 (ms) | DB commits |
 |---|---|---|---|---|---|---|---|
-| 1 | 200 | 6.538 | 30.59 | 30.01 | 40.24 | 44.59 | 4000 |
-| 8 | 200 | 2.738 | 73.05 | 99.75 | 123.75 | 138.6 | 4000 |
-| 32 | 200 | 3.058 | 65.41 | 423.58 | 659.21 | 680.13 | 4000 |
+| 1 | 200 | 2.853 | 70.11 | 13.65 | 15.62 | 17.39 | 4000 |
+| 8 | 200 | 1.642 | 121.82 | 61.42 | 73.54 | 74.71 | 4000 |
+| 32 | 200 | 1.719 | 116.34 | 253.48 | 295.02 | 296.48 | 4000 |
 
 ## 2. Crash Recovery
 
@@ -34,8 +34,8 @@ _Generated 2026-10-12T17:33:33.046548+00:00._
 | Injected rate | Runs | Completion | Escalation | Retries | Fallbacks | Compensations |
 |---|---|---|---|---|---|---|
 | 0.0 | 60 | 1.0 | 0.0 | 0 | 0 | 0 |
-| 0.1 | 60 | 0.8 | 0.2 | 35 | 9 | 30 |
-| 0.3 | 60 | 0.6667 | 0.3333 | 53 | 14 | 36 |
+| 0.1 | 60 | 0.85 | 0.15 | 26 | 8 | 18 |
+| 0.3 | 60 | 0.6333 | 0.3667 | 54 | 8 | 39 |
 
 ## 4. Retrieval
 
@@ -45,7 +45,7 @@ _Generated 2026-10-12T17:33:33.046548+00:00._
 | Recall@1 | 0.96875 |
 | Recall@5 | 1.0 |
 | MRR | 0.984375 |
-| Mean search latency (ms) | 1.248 |
+| Mean search latency (ms) | 0.580 |
 
 ## 5. Health-Based Routing
 
@@ -59,6 +59,6 @@ _Generated 2026-10-12T17:33:33.046548+00:00._
 
 | Metric | Value |
 |---|---|
-| Tests passed | 50 |
+| Tests passed | 59 |
 | Tests skipped | 0 |
-| Coverage (agentmesh, excl. api) | 90.3% |
+| Coverage (agentmesh, excl. api) | 90.9% |
