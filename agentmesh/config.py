@@ -33,6 +33,11 @@ class Settings(BaseSettings):
     openai_base_url: str = Field(default="https://api.openai.com/v1", alias="OPENAI_BASE_URL")
     model: str = Field(default="gpt-4o-mini", alias="AGENTMESH_MODEL")
     fallback_model: str = Field(default="gpt-4o", alias="AGENTMESH_FALLBACK_MODEL")
+    # JSON merged into every chat request, for options the OpenAI API does not have.
+    extra_body: str = Field(default="", alias="AGENTMESH_EXTRA_BODY")
+    # hash | openai | local; empty picks hash for the fake provider and openai otherwise.
+    embeddings: str = Field(default="", alias="AGENTMESH_EMBEDDINGS")
+    embedding_model: str = Field(default="", alias="AGENTMESH_EMBEDDING_MODEL")
     embedding_dim: int = Field(default=256, alias="AGENTMESH_EMBEDDING_DIM")
 
     # Runtime

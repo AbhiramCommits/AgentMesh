@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
+
 from agentmesh.config import get_settings
 from agentmesh.llm.embeddings import (
     EmbeddingProvider,
     FakeEmbedder,
+    LocalEmbedder,
     OpenAIEmbedder,
     get_embedder,
 )
@@ -23,6 +26,7 @@ __all__ = [
     "EmbeddingProvider",
     "FakeEmbedder",
     "FakeModelProvider",
+    "LocalEmbedder",
     "ModelProvider",
     "ModelResponse",
     "OpenAIEmbedder",
@@ -43,4 +47,5 @@ def get_provider() -> ModelProvider:
         api_key=settings.openai_api_key,
         base_url=settings.openai_base_url,
         model=settings.model,
+        extra_body=json.loads(settings.extra_body) if settings.extra_body else None,
     )

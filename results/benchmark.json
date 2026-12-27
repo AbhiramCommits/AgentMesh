@@ -1,13 +1,13 @@
 {
   "environment": {
-    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
     "machine": "arm64",
     "processor": "arm",
-    "python": "3.11.14",
+    "python": "3.12.12",
     "cpu_count": 8,
-    "timestamp": "2026-10-12T17:33:33.046548+00:00"
+    "timestamp": "2026-12-27T19:45:36.311923+00:00"
   },
-  "postgres_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "postgres_version": "PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit",
   "config": {
     "throughput_runs": 200,
     "recovery_runs": 100,
@@ -18,31 +18,31 @@
     {
       "concurrency": 1,
       "runs": 200,
-      "wall_clock_s": 6.538,
-      "runs_per_sec": 30.59,
-      "p50_latency_ms": 30.01,
-      "p95_latency_ms": 40.24,
-      "p99_latency_ms": 44.59,
+      "wall_clock_s": 2.853,
+      "runs_per_sec": 70.11,
+      "p50_latency_ms": 13.65,
+      "p95_latency_ms": 15.62,
+      "p99_latency_ms": 17.39,
       "db_commits": 4000
     },
     {
       "concurrency": 8,
       "runs": 200,
-      "wall_clock_s": 2.738,
-      "runs_per_sec": 73.05,
-      "p50_latency_ms": 99.75,
-      "p95_latency_ms": 123.75,
-      "p99_latency_ms": 138.6,
+      "wall_clock_s": 1.642,
+      "runs_per_sec": 121.82,
+      "p50_latency_ms": 61.42,
+      "p95_latency_ms": 73.54,
+      "p99_latency_ms": 74.71,
       "db_commits": 4000
     },
     {
       "concurrency": 32,
       "runs": 200,
-      "wall_clock_s": 3.058,
-      "runs_per_sec": 65.41,
-      "p50_latency_ms": 423.58,
-      "p95_latency_ms": 659.21,
-      "p99_latency_ms": 680.13,
+      "wall_clock_s": 1.719,
+      "runs_per_sec": 116.34,
+      "p50_latency_ms": 253.48,
+      "p95_latency_ms": 295.02,
+      "p99_latency_ms": 296.48,
       "db_commits": 4000
     }
   ],
@@ -66,20 +66,20 @@
     {
       "injected_failure_rate": 0.1,
       "runs": 60,
-      "completion_rate": 0.8,
-      "escalation_rate": 0.2,
-      "retries": 35,
-      "fallbacks": 9,
-      "compensations": 30
+      "completion_rate": 0.85,
+      "escalation_rate": 0.15,
+      "retries": 26,
+      "fallbacks": 8,
+      "compensations": 18
     },
     {
       "injected_failure_rate": 0.3,
       "runs": 60,
-      "completion_rate": 0.6667,
-      "escalation_rate": 0.3333,
-      "retries": 53,
-      "fallbacks": 14,
-      "compensations": 36
+      "completion_rate": 0.6333,
+      "escalation_rate": 0.3667,
+      "retries": 54,
+      "fallbacks": 8,
+      "compensations": 39
     }
   ],
   "retrieval": {
@@ -88,7 +88,7 @@
     "recall_at_1": 0.96875,
     "recall_at_k": 1.0,
     "mrr": 0.984375,
-    "mean_latency_ms": 1.248450469574891,
+    "mean_latency_ms": 0.5795885972474935,
     "recall_at_1_k1": 0.96875
   },
   "routing": {
@@ -98,8 +98,8 @@
     "fraction_routed_away": 1.0
   },
   "tests": {
-    "tests_passed": 50,
+    "tests_passed": 59,
     "tests_skipped": 0,
-    "coverage_pct": 90.3
+    "coverage_pct": 90.9
   }
 }

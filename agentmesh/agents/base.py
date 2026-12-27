@@ -86,6 +86,22 @@ class RunContext:
                 return str(output["answer"])
         return ""
 
+    def latest_tool_results(self) -> list[str]:
+        """Return the tool results behind the most recent draft answer."""
+
+        for output in reversed(list(self.outputs.values())):
+            if isinstance(output, dict) and output.get("answer"):
+                return [str(item) for item in output.get("tool_results", [])]
+        return []
+
+    def objections(self) -> list[str]:
+        """Return the verifier's reasons when it asked for a revision."""
+
+        for output in self.outputs.values():
+            if isinstance(output, dict) and output.get("verdict") == "revise":
+                return [str(reason) for reason in output.get("reasons", [])]
+        return []
+
 
 class Agent(Protocol):
     """A capability-owning worker."""

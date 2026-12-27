@@ -7,6 +7,7 @@ import uuid
 
 from agentmesh.agents.base import RunContext, StepResult
 from agentmesh.db import session_scope
+from agentmesh.llm.embeddings import get_embedder
 from agentmesh.models import Retrieval
 from agentmesh.retrieval.search import search
 
@@ -48,6 +49,6 @@ class RetrievalAgent:
                 "evidence": [hit.to_dict() for hit in hits],
                 "count": len(hits),
             },
-            model_used="embedding:fake",
+            model_used=f"embedding:{get_embedder().name}",
             latency_ms=latency_ms,
         )

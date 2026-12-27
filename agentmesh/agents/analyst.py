@@ -6,6 +6,7 @@ import json
 import time
 
 from agentmesh.agents.base import RunContext, StepResult
+from agentmesh.llm.provider import ChatMessage
 from agentmesh.tools.base import ToolContext, ToolError
 
 MAX_TURNS = 4
@@ -22,21 +23,31 @@ class AnalystAgent:
         request = str(ctx.run_input.get("request", "")).strip()
         evidence = ctx.evidence()
         evidence_text = "\n".join(
-            f"- [{e.get('title', 'doc')}] {e.get('content', '')[:400]}" for e in evidence[:5]
+            f"- [{e.get('title', 'doc')}] {e.get('content', '')}" for e in evidence[:5]
         )
-        messages = [
+        feedback = ""
+        if objections := ctx.objections():
+            feedback = (
+                f"\n\nA reviewer rejected this draft: {ctx.latest_answer()}\nReasons: "
+                + " ".join(objections)
+                + "\nWrite a corrected answer."
+            )
+        messages: list[ChatMessage] = [
             {
                 "role": "system",
                 "content": (
                     "[ANALYZE] You are an analyst with access to tools. "
-                    "Call tools as needed, then produce a grounded final answer."
+                    "Use the evidence for company policy and sql_query for ticket data. "
+                    "Then answer the request in one to three sentences, using only facts from the "
+                    "evidence and tool results. If they do not contain the answer, say so."
                 ),
             },
             {
                 "role": "user",
-                "content": f"REQUEST: {request}\n\nEVIDENCE:\n{evidence_text}",
+                "content": f"REQUEST: {request}\n\nEVIDENCE:\n{evidence_text}{feedback}",
             },
         ]
+        tool_results: list[str] = []
 
         prompt_tokens = 0
         completion_tokens = 0
@@ -47,7 +58,7 @@ class AnalystAgent:
             response = await ctx.provider.complete(
                 messages,
                 model=ctx.model,
-                tools=ctx.registry.list_descriptors(),
+                tools=ctx.registry.list_descriptors() if turn < MAX_TURNS else None,
             )
             prompt_tokens += response.prompt_tokens
             completion_tokens += response.completion_tokens
@@ -55,7 +66,21 @@ class AnalystAgent:
 
             if response.tool_calls:
                 messages.append(
-                    {"role": "assistant", "content": response.text or "calling tool"}
+                    {
+                        "role": "assistant",
+                        "content": response.text or "calling tool",
+                        "tool_calls": [
+                            {
+                                "id": call["id"],
+                                "type": "function",
+                                "function": {
+                                    "name": call["name"],
+                                    "arguments": json.dumps(call.get("arguments", {})),
+                                },
+                            }
+                            for call in response.tool_calls
+                        ],
+                    }
                 )
                 for call in response.tool_calls:
                     used_tools += 1
@@ -72,11 +97,14 @@ class AnalystAgent:
                         )
                     except ToolError as exc:
                         result = {"error": str(exc)}
+                    content = json.dumps(result, default=str)[:2000]
+                    arguments = json.dumps(call.get("arguments", {}), default=str)
+                    tool_results.append(f"{call['name']} {arguments} -> {content}")
                     messages.append(
                         {
                             "role": "tool",
-                            "content": f"TOOL_RESULT {call['name']}: "
-                            f"{json.dumps(result, default=str)[:2000]}",
+                            "tool_call_id": call["id"],
+                            "content": f"TOOL_RESULT {call['name']}: {content}",
                         }
                     )
                 continue
@@ -87,6 +115,7 @@ class AnalystAgent:
                     "answer": response.text,
                     "turns": turn,
                     "tool_calls": used_tools,
+                    "tool_results": tool_results,
                 },
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,

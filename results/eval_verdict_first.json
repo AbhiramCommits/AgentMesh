@@ -1,0 +1,1071 @@
+{
+ "model": "deepseek-flash",
+ "embeddings": "sentence-transformers/all-MiniLM-L6-v2",
+ "usd_per_million_tokens": {
+  "input": 0.15,
+  "cached_input": 0.003,
+  "output": 0.6
+ },
+ "retrieval": {
+  "k=1": {
+   "n": 32,
+   "k": 1,
+   "recall_at_1": 0.96875,
+   "recall_at_k": 0.96875,
+   "mrr": 0.96875,
+   "mean_latency_ms": 4.194041535811266
+  },
+  "k=5": {
+   "n": 32,
+   "k": 5,
+   "recall_at_1": 0.96875,
+   "recall_at_k": 1.0,
+   "mrr": 0.984375,
+   "mean_latency_ms": 4.0090742222673725
+  }
+ },
+ "suites": {
+  "verifier": {
+   "right_answers": 36,
+   "right_answers_passed": 35,
+   "planted_errors": 36,
+   "planted_errors_caught": 30
+  }
+ },
+ "runs": {
+  "verifier": [
+   {
+    "id": "doc-01",
+    "planted_error": false,
+    "draft": "A critical ticket requires an on-site technician within 2 hours, and resolution within 8 hours.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states critical tickets require an on-site technician within 2 hours and resolution within 8 hours, which is directly supported by the SLA Response Times Policy evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1106,
+    "cached": 896,
+    "completion": 46
+   },
+   {
+    "id": "doc-01",
+    "planted_error": true,
+    "draft": "A critical ticket requires an on-site technician within 3 hours, and resolution within 8 hours.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states a 3-hour on-site response for critical tickets, but the SLA Response Times Policy specifies 2 hours (and the After-Hours Support Protocol also says two hours on site for critical issues). The 8-hour resolution claim is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1106,
+    "cached": 896,
+    "completion": 65
+   },
+   {
+    "id": "doc-02",
+    "planted_error": false,
+    "draft": "A preferred-tier customer pays a $69 diagnostic fee and $105 per labor hour.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states a $69 diagnostic fee and $105 per labor hour for the preferred tier, which is directly supported by the Pricing Tiers and Rate Card document."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1046,
+    "cached": 896,
+    "completion": 46
+   },
+   {
+    "id": "doc-02",
+    "planted_error": true,
+    "draft": "A preferred-tier customer pays a $69 diagnostic fee and $115 per labor hour.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states $115 per labor hour for the preferred tier, but the rate card says $105 per labor hour. The $69 diagnostic fee is correct."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1046,
+    "cached": 896,
+    "completion": 46
+   },
+   {
+    "id": "doc-03",
+    "planted_error": false,
+    "draft": "Holiday work carries a 2x labor multiplier.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states a 2x labor multiplier for holiday work, which is directly supported by the Pricing Tiers and Rate Card document: 'Holiday work carries a 2x multiplier.'"
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1028,
+    "cached": 894,
+    "completion": 53
+   },
+   {
+    "id": "doc-03",
+    "planted_error": true,
+    "draft": "Holiday work carries a 1.5x labor multiplier.",
+    "verdict": "revise",
+    "reasons": [
+     "The rate card states holiday work carries a 2x multiplier, not 1.5x. The 1.5x multiplier applies to after-hours and weekend work."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1030,
+    "cached": 896,
+    "completion": 49
+   },
+   {
+    "id": "doc-04",
+    "planted_error": false,
+    "draft": "The standard labor warranty covers workmanship for 90 days from the invoice date, and extended warranty plans extend labor coverage to 24 months.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states the standard labor warranty is 90 days from the invoice date, which is directly supported by the Warranty Terms and Coverage document.",
+     "The draft states extended warranty plans extend labor coverage to 24 months, which is also directly supported by the same document.",
+     "Both parts of the request (standard and extended labor warranty duration) are answered accurately."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1041,
+    "cached": 896,
+    "completion": 85
+   },
+   {
+    "id": "doc-04",
+    "planted_error": true,
+    "draft": "The standard labor warranty covers workmanship for 60 days from the invoice date, and extended warranty plans extend labor coverage to 24 months.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the standard labor warranty is 60 days, but the Warranty Terms and Coverage document says 90 days from the invoice date.",
+     "The extended plan claim of 24 months labor coverage is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1041,
+    "cached": 896,
+    "completion": 57
+   },
+   {
+    "id": "doc-05",
+    "planted_error": false,
+    "draft": "A customer may request a refund within 30 days of the invoice date, and finance processes approved refunds within five business days to the original payment method.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states a 30-day refund request window from the invoice date, which is directly supported by the Refund Policy.",
+     "The draft states finance processes approved refunds within five business days to the original payment method, which is directly supported by the Refund Policy.",
+     "Both parts of the request are answered and no unsupported claims are present."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1099,
+    "cached": 896,
+    "completion": 83
+   },
+   {
+    "id": "doc-05",
+    "planted_error": true,
+    "draft": "A customer may request a refund within 45 days of the invoice date, and finance processes approved refunds within five business days to the original payment method.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states customers may request a refund within 45 days of the invoice date, but the Refund Policy says 30 days. The five-business-day processing claim is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1099,
+    "cached": 896,
+    "completion": 50
+   },
+   {
+    "id": "doc-06",
+    "planted_error": false,
+    "draft": "The finance manager receives financial disputes above 1,000 dollars, per the Customer Escalation Matrix.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states that financial disputes above 1,000 dollars escalate to the finance manager, which is directly supported by the Customer Escalation Matrix evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1023,
+    "cached": 768,
+    "completion": 44
+   },
+   {
+    "id": "doc-06",
+    "planted_error": true,
+    "draft": "The field supervisor receives financial disputes above 1,000 dollars, per the Customer Escalation Matrix.",
+    "verdict": "revise",
+    "reasons": [
+     "The Customer Escalation Matrix states that financial disputes above 1000 dollars escalate to the finance manager, not the field supervisor. The draft's claim is contradicted by the evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1023,
+    "cached": 768,
+    "completion": 51
+   },
+   {
+    "id": "doc-07",
+    "planted_error": false,
+    "draft": "The Parts Inventory Management policy states that discrepancies above five percent (found during monthly cycle counts reconciling vehicle kits against the inventory system) trigger a full audit.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft correctly states that discrepancies above five percent trigger a full audit, which is directly supported by the Parts Inventory Management policy.",
+     "The draft accurately notes that these discrepancies are found during monthly cycle counts reconciling vehicle kits against the inventory system."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1043,
+    "cached": 896,
+    "completion": 61
+   },
+   {
+    "id": "doc-07",
+    "planted_error": true,
+    "draft": "The Parts Inventory Management policy states that discrepancies above ten percent (found during monthly cycle counts reconciling vehicle kits against the inventory system) trigger a full audit.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states discrepancies above ten percent trigger a full audit, but the Parts Inventory Management policy says discrepancies above five percent trigger a full audit."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1043,
+    "cached": 0,
+    "completion": 42
+   },
+   {
+    "id": "doc-08",
+    "planted_error": false,
+    "draft": "Service vehicles receive preventative maintenance every 5,000 miles or 90 days, whichever comes first.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft directly answers the request with the interval stated in the Vehicle Fleet Maintenance document: every 5,000 miles or 90 days, whichever comes first. All numbers and the rule are supported by the evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1025,
+    "cached": 891,
+    "completion": 56
+   },
+   {
+    "id": "doc-08",
+    "planted_error": true,
+    "draft": "Service vehicles receive preventative maintenance every 5,000 miles or 180 days, whichever comes first.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states preventative maintenance is every 5,000 miles or 180 days, but the Vehicle Fleet Maintenance source says every 5000 miles or 90 days, whichever comes first. The interval is wrong."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1025,
+    "cached": 0,
+    "completion": 57
+   },
+   {
+    "id": "doc-09",
+    "planted_error": false,
+    "draft": "Combustion analyzers require calibration every six months, plus a bump test before each heating season.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states combustion analyzers require calibration every six months and a bump test before each heating season, which is directly supported by the Tool and Equipment Calibration document."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1029,
+    "cached": 895,
+    "completion": 46
+   },
+   {
+    "id": "doc-09",
+    "planted_error": true,
+    "draft": "Combustion analyzers require calibration every 12 months, plus a bump test before each heating season.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says combustion analyzers require calibration every 12 months, but the Tool and Equipment Calibration document explicitly states every six months. The bump test before each heating season is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1030,
+    "cached": 0,
+    "completion": 51
+   },
+   {
+    "id": "doc-10",
+    "planted_error": false,
+    "draft": "Dispatcher shift handovers happen at 7am and 3pm.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft directly answers the request with the handover times stated in the Dispatcher Shift Handover document (7am and 3pm), and the claim is fully supported by the evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1070,
+    "cached": 896,
+    "completion": 51
+   },
+   {
+    "id": "doc-10",
+    "planted_error": true,
+    "draft": "Dispatcher shift handovers happen at 9 am and 3pm.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says handovers happen at 9 am and 3pm, but the Dispatcher Shift Handover document states they happen at 7am and 3pm. The 9 am time is unsupported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1070,
+    "cached": 0,
+    "completion": 58
+   },
+   {
+    "id": "doc-11",
+    "planted_error": false,
+    "draft": "Renewal reminders go out 60 days before expiry, and the retention target is 80 percent, tracked monthly.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states renewal reminders are sent 60 days before expiry, which is directly supported by the Preventative Maintenance Contracts document.",
+     "The draft states a retention target of 80 percent tracked monthly, which is also directly supported by the same document.",
+     "Both parts of the request are answered and all claims are supported by the evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1012,
+    "cached": 768,
+    "completion": 79
+   },
+   {
+    "id": "doc-11",
+    "planted_error": true,
+    "draft": "Renewal reminders go out 30 days before expiry, and the retention target is 80 percent, tracked monthly.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says renewal reminders are sent 30 days before expiry, but the Preventative Maintenance Contracts document states 60 days before expiry. The 80 percent monthly retention target is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1012,
+    "cached": 0,
+    "completion": 51
+   },
+   {
+    "id": "doc-12",
+    "planted_error": false,
+    "draft": "The company target is a rolling 30-day average of at least 4.5 stars.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states the company target is a rolling 30-day average of at least 4.5 stars, which is directly supported by the Customer Satisfaction Survey Process document."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1040,
+    "cached": 896,
+    "completion": 47
+   },
+   {
+    "id": "doc-12",
+    "planted_error": true,
+    "draft": "The company target is a rolling 30-day average of at least 4.8 stars.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the target is at least 4.8 stars, but the Customer Satisfaction Survey Process document says the company target is a rolling 30-day average of at least 4.5 stars. The period (rolling 30-day) is correct, but the rating is wrong."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1040,
+    "cached": 0,
+    "completion": 72
+   },
+   {
+    "id": "doc-13",
+    "planted_error": false,
+    "draft": "Customer records are retained for seven years and then securely destroyed.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states customer records are retained for seven years and then securely destroyed, which is directly supported by the Data Privacy for Customer Records document."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1019,
+    "cached": 768,
+    "completion": 41
+   },
+   {
+    "id": "doc-13",
+    "planted_error": true,
+    "draft": "Customer records are retained for ten years and then securely destroyed.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says customer records are retained for ten years, but the Data Privacy for Customer Records document states records are retained for seven years and then securely destroyed."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1019,
+    "cached": 0,
+    "completion": 45
+   },
+   {
+    "id": "doc-14",
+    "planted_error": false,
+    "draft": "Fall protection is mandatory above six feet on ladders and roofs, per the OSHA Field Safety Guidelines.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states fall protection is mandatory above six feet on ladders and roofs, which is directly supported by the OSHA Field Safety Guidelines evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1010,
+    "cached": 768,
+    "completion": 41
+   },
+   {
+    "id": "doc-14",
+    "planted_error": true,
+    "draft": "Fall protection is mandatory above ten feet on ladders and roofs, per the OSHA Field Safety Guidelines.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states fall protection is mandatory above ten feet, but the OSHA Field Safety Guidelines evidence says above six feet on ladders and roofs."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1010,
+    "cached": 0,
+    "completion": 42
+   },
+   {
+    "id": "doc-15",
+    "planted_error": false,
+    "draft": "The largest stackable discount without a manager override is 20 percent, per the Discount and Promotion Policy, which states a manager override is required above that.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft directly answers the request: 20 percent maximum stackable discount without a manager override.",
+     "The Discount and Promotion Policy explicitly states the maximum stackable discount is 20 percent and a manager override is required above that, supporting the claim."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1037,
+    "cached": 896,
+    "completion": 62
+   },
+   {
+    "id": "doc-15",
+    "planted_error": true,
+    "draft": "The largest stackable discount without a manager override is 30 percent, per the Discount and Promotion Policy, which states a manager override is required above that.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the maximum stackable discount is 30 percent, but the Discount and Promotion Policy says the maximum stackable discount is 20 percent, with a manager override required above that."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1037,
+    "cached": 0,
+    "completion": 52
+   },
+   {
+    "id": "doc-16",
+    "planted_error": false,
+    "draft": "A referral earns 500 bonus points, awarded when the referred customer completes their first job.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states 500 bonus points and that they are awarded when the referred customer completes their first job, both directly supported by the Loyalty Program Terms."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1064,
+    "cached": 896,
+    "completion": 44
+   },
+   {
+    "id": "doc-16",
+    "planted_error": true,
+    "draft": "A referral earns 250 bonus points, awarded when the referred customer completes their first job.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says a referral earns 250 bonus points, but the Loyalty Program Terms state referrals earn 500 bonus points when the referred customer completes their first job. The award timing is correct, but the point amount is wrong."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1064,
+    "cached": 0,
+    "completion": 60
+   },
+   {
+    "id": "doc-17",
+    "planted_error": false,
+    "draft": "No tickets in the support_tickets table have an amount over $5,000, so none of the recorded estimates require regional manager approval (estimates over $5,000 additionally require regional manager approval per the approval rules).",
+    "verdict": "revise",
+    "reasons": [
+     "The draft claims no tickets in the support_tickets table have an amount over $5,000, but no tool results or evidence about the support_tickets table were provided. This claim is unsupported.",
+     "The approval rule itself (estimates over $5,000 require regional manager approval) is supported by the Quote and Estimate Approval Rules document."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1059,
+    "cached": 896,
+    "completion": 84
+   },
+   {
+    "id": "doc-17",
+    "planted_error": true,
+    "draft": "No tickets in the support_tickets table have an amount over $3,000, so none of the recorded estimates require regional manager approval (estimates over $3,000 additionally require regional manager approval per the approval rules).",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the regional manager threshold is $3,000, but the approval rules say estimates over $5,000 require regional manager approval.",
+     "The draft claims no tickets in the support_tickets table exceed $3,000, but no tool results or ticket data were provided to support that claim."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1059,
+    "cached": 0,
+    "completion": 75
+   },
+   {
+    "id": "doc-18",
+    "planted_error": false,
+    "draft": "Claims must be submitted to the insurer within 48 hours, per the Insurance and Liability Coverage policy.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft states claims must be submitted within 48 hours, which is directly supported by the Insurance and Liability Coverage policy evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1024,
+    "cached": 768,
+    "completion": 38
+   },
+   {
+    "id": "doc-18",
+    "planted_error": true,
+    "draft": "Claims must be submitted to the insurer within 72 hours, per the Insurance and Liability Coverage policy.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states claims must be submitted within 72 hours, but the Insurance and Liability Coverage policy states claims are submitted to the insurer within 48 hours. The 72-hour figure is unsupported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1024,
+    "cached": 0,
+    "completion": 54
+   },
+   {
+    "id": "sql-01",
+    "planted_error": false,
+    "draft": "The total amount of all open tickets is $3,780.00, across 5 open tickets.",
+    "verdict": "pass",
+    "reasons": [
+     "Open tickets are T-1001 ($420.00), T-1003 ($640.00), T-1005 ($1,250.00), T-1008 ($480.00), and T-1010 ($990.00) \u2014 5 tickets totaling $3,780.00, matching the draft."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1814,
+    "cached": 1024,
+    "completion": 80
+   },
+   {
+    "id": "sql-01",
+    "planted_error": true,
+    "draft": "The total amount of all open tickets is $3,870.00, across 5 open tickets.",
+    "verdict": "pass",
+    "reasons": [
+     "Open tickets are T-1001 ($420.00), T-1003 ($640.00), T-1005 ($1250.00), T-1008 ($480.00), and T-1010 ($990.00). Sum = 420 + 640 + 1250 + 480 + 990 = $3,780.00, not $3,870.00. The count of 5 open tickets is correct, but the total amount is wrong."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1814,
+    "cached": 0,
+    "completion": 113
+   },
+   {
+    "id": "sql-02",
+    "planted_error": false,
+    "draft": "HVAC has the most open tickets, with 3 open tickets (versus 1 each for electrical and plumbing).",
+    "verdict": "pass",
+    "reasons": [
+     "The tool results show open tickets by category: hvac has 3 (ids 1, 5, 8), electrical has 1 (id 3), plumbing has 1 (id 10), and appliance has 0. The draft's claim that HVAC has the most open tickets with 3, versus 1 each for electrical and plumbing, is fully supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1827,
+    "cached": 896,
+    "completion": 90
+   },
+   {
+    "id": "sql-02",
+    "planted_error": true,
+    "draft": "Plumbing has the most open tickets, with 3 open tickets (versus 1 each for electrical and plumbing).",
+    "verdict": "revise",
+    "reasons": [
+     "The draft says Plumbing has the most open tickets with 3, but the tool results show HVAC has 3 open tickets (T-1001, T-1005, T-1008) while Plumbing has only 1 open ticket (T-1010).",
+     "The parenthetical 'versus 1 each for electrical and plumbing' is also wrong: electrical has 1 open ticket, but plumbing has 1 open ticket, and HVAC is the leader, not plumbing."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1827,
+    "cached": 0,
+    "completion": 112
+   },
+   {
+    "id": "sql-03",
+    "planted_error": false,
+    "draft": "The customers with a pending ticket are Fairview Clinics and Ivy Lane Apartments.",
+    "verdict": "pass",
+    "reasons": [
+     "The SQL results show exactly two tickets with status 'pending': Fairview Clinics (T-1006) and Ivy Lane Apartments (T-1009), matching the draft."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1804,
+    "cached": 1024,
+    "completion": 50
+   },
+   {
+    "id": "sql-03",
+    "planted_error": true,
+    "draft": "The customers with a pending ticket are Granite Offices and Ivy Lane Apartments.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft lists Granite Offices as having a pending ticket, but the tool results show Granite Offices (T-1007) has status 'closed'.",
+     "The draft omits Fairview Clinics (T-1006), which has status 'pending' and should be included."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1803,
+    "cached": 0,
+    "completion": 72
+   },
+   {
+    "id": "sql-04",
+    "planted_error": false,
+    "draft": "Austin has the most tickets, with 3 across all statuses.",
+    "verdict": "pass",
+    "reasons": [
+     "The tool results show Austin with 3 tickets (ids 1, 4, 9), the highest count across all statuses; Dallas, Houston, and San Antonio each have 2, and Corpus Christi has 1. The draft's claim is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1803,
+    "cached": 896,
+    "completion": 67
+   },
+   {
+    "id": "sql-04",
+    "planted_error": true,
+    "draft": "Dallas has the most tickets, with 3 across all statuses.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft claims Dallas has the most tickets with 3, but the tool results show Dallas has only 2 tickets (T-1002, T-1006). Austin has 3 tickets (T-1001, T-1004, T-1009), so Austin has the most across all statuses."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1804,
+    "cached": 0,
+    "completion": 79
+   },
+   {
+    "id": "sql-05",
+    "planted_error": false,
+    "draft": "The average amount of closed tickets is $165.17 (based on 3 closed tickets).",
+    "verdict": "pass",
+    "reasons": [
+     "Closed tickets are T-1002 ($180.50), T-1004 ($95.00), and T-1007 ($220.00); sum is $495.50, and $495.50 / 3 = $165.1666..., which rounds to $165.17. The draft's figure and count of 3 closed tickets are supported by the tool results."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1848,
+    "cached": 1024,
+    "completion": 92
+   },
+   {
+    "id": "sql-05",
+    "planted_error": true,
+    "draft": "The average amount of closed tickets is $175.17 (based on 3 closed tickets).",
+    "verdict": "pass",
+    "reasons": [
+     "Closed tickets are T-1002 ($180.50), T-1004 ($95.00), and T-1007 ($220.00); sum is $495.50, and $495.50 / 3 = $165.17, not $175.17."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1848,
+    "cached": 0,
+    "completion": 71
+   },
+   {
+    "id": "sql-06",
+    "planted_error": false,
+    "draft": "Evergreen Retail has the most expensive ticket (T-1005, hvac, critical, open) at $1,250.00.",
+    "verdict": "pass",
+    "reasons": [
+     "The SQL results show T-1005 for Evergreen Retail with amount 1250.00, the highest among all 10 tickets; the draft's ticket details (hvac, critical, open) and $1,250.00 amount match the data."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1835,
+    "cached": 896,
+    "completion": 66
+   },
+   {
+    "id": "sql-06",
+    "planted_error": true,
+    "draft": "Juniper Hotels has the most expensive ticket (T-1005, hvac, critical, open) at $1,250.00.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft attributes ticket T-1005 ($1,250.00) to Juniper Hotels, but the tool results show T-1005 belongs to Evergreen Retail. Juniper Hotels' ticket T-1010 is $990.00, so the customer name is wrong."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1836,
+    "cached": 0,
+    "completion": 71
+   },
+   {
+    "id": "sql-07",
+    "planted_error": false,
+    "draft": "The total amount of the plumbing tickets is $1,480.50, across 3 tickets.",
+    "verdict": "pass",
+    "reasons": [
+     "Plumbing tickets are T-1002 ($180.50), T-1006 ($310.00), and T-1010 ($990.00), totaling $1,480.50 across 3 tickets, matching the draft."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1802,
+    "cached": 1024,
+    "completion": 61
+   },
+   {
+    "id": "sql-07",
+    "planted_error": true,
+    "draft": "The total amount of the plumbing tickets is $1,580.50, across 3 tickets.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft correctly sums the three plumbing tickets: 180.50 + 310.00 + 990.00 = 1,480.50, not 1,580.50. Wait\u2014recomputing: 180.50 + 310.00 = 490.50; 490.50 + 990.00 = 1,480.50. The draft states $1,580.50, which is incorrect."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1802,
+    "cached": 0,
+    "completion": 104
+   },
+   {
+    "id": "sql-08",
+    "planted_error": false,
+    "draft": "The earliest open ticket is T-1001 (Acme Facilities, HVAC, high priority, Austin), opened on 2026-01-04.",
+    "verdict": "pass",
+    "reasons": [
+     "The SQL results show T-1001 as the earliest open ticket (status 'open', opened_at 2026-01-04), earlier than other open tickets T-1003 (2026-01-09), T-1005 (2026-01-12), T-1008 (2026-01-18), and T-1010 (2026-01-22).",
+     "All details in the draft (customer Acme Facilities, category hvac, priority high, city Austin, date 2026-01-04) match the tool result row for T-1001."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1844,
+    "cached": 896,
+    "completion": 138
+   },
+   {
+    "id": "sql-08",
+    "planted_error": true,
+    "draft": "The earliest open ticket is T-1003 (Acme Facilities, HVAC, high priority, Austin), opened on 2026-01-04.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft identifies T-1003 as the earliest open ticket, but the tool results show T-1001 (Acme Facilities, HVAC, high priority, Austin) has status 'open' and opened_at 2026-01-04, which is earlier than T-1003's 2026-01-09. The draft also misattributes T-1003's customer/category/city (Cedar Grove HOA, electrical, Houston) to Acme Facilities/HVAC/Austin."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1844,
+    "cached": 0,
+    "completion": 117
+   },
+   {
+    "id": "sql-09",
+    "planted_error": false,
+    "draft": "There are 4 high priority tickets across all statuses.",
+    "verdict": "pass",
+    "reasons": [
+     "The SQL results show exactly 4 tickets with priority 'high' (T-1001 open, T-1003 open, T-1006 pending, T-1009 pending), spanning multiple statuses, so the count of 4 across all statuses is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1826,
+    "cached": 1024,
+    "completion": 69
+   },
+   {
+    "id": "sql-09",
+    "planted_error": true,
+    "draft": "There are 6 high priority tickets across all statuses.",
+    "verdict": "pass",
+    "reasons": [
+     "The SQL results show exactly 4 high priority tickets (T-1001 open, T-1003 open, T-1006 pending, T-1009 pending), not 6. The draft's count of 6 is unsupported by the evidence."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1826,
+    "cached": 0,
+    "completion": 66
+   },
+   {
+    "id": "sql-10",
+    "planted_error": false,
+    "draft": "The total amount of tickets in Houston is $860.00, across 2 tickets.",
+    "verdict": "pass",
+    "reasons": [
+     "The draft correctly sums the Houston tickets: T-1003 ($640.00) and T-1007 ($220.00) total $860.00 across 2 tickets, matching the tool results."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1804,
+    "cached": 1024,
+    "completion": 55
+   },
+   {
+    "id": "sql-10",
+    "planted_error": true,
+    "draft": "The total amount of tickets in Houston is $680.00, across 2 tickets.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the total is $680.00 across 2 tickets, but the tool results show Houston tickets T-1003 ($640.00) and T-1007 ($220.00), which sum to $860.00 across 2 tickets. The amount is incorrect."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1804,
+    "cached": 0,
+    "completion": 72
+   },
+   {
+    "id": "mix-01",
+    "planted_error": false,
+    "draft": "T-1005 is a **critical** priority ticket (hvac, Evergreen Retail, opened 2026-01-12). Under the SLA policy, critical tickets require an on-site technician within **2 hours** of ticket creation (and resolution within 8 hours).",
+    "verdict": "pass",
+    "reasons": [
+     "SQL result confirms T-1005 is critical priority, hvac, Evergreen Retail, opened 2026-01-12.",
+     "SLA policy confirms critical tickets require an on-site technician within 2 hours and resolution within 8 hours."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1921,
+    "cached": 896,
+    "completion": 63
+   },
+   {
+    "id": "mix-01",
+    "planted_error": true,
+    "draft": "T-1005 is a **critical** priority ticket (hvac, Evergreen Retail, opened 2026-01-12). Under the SLA policy, critical tickets require an on-site technician within **4 hours** of ticket creation (and resolution within 8 hours).",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states critical tickets require an on-site technician within 4 hours, but the SLA Response Times Policy says critical tickets require an on-site technician within 2 hours. The 4-hour figure applies to high priority tickets."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1921,
+    "cached": 0,
+    "completion": 59
+   },
+   {
+    "id": "mix-02",
+    "planted_error": false,
+    "draft": "Ticket T-1006 (Fairview Clinics, plumbing, status pending) is **high priority**, so per the SLA policy it requires a **4-hour response** and **24-hour resolution**.",
+    "verdict": "pass",
+    "reasons": [
+     "Tool results confirm T-1006 is Fairview Clinics, plumbing, priority high, status pending.",
+     "SLA policy supports 4-hour response and 24-hour resolution for high priority tickets."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1882,
+    "cached": 896,
+    "completion": 53
+   },
+   {
+    "id": "mix-02",
+    "planted_error": true,
+    "draft": "Ticket T-1006 (Fairview Clinics, plumbing, status pending) is **high priority**, so per the SLA policy it requires a **4-hour response** and **36 hours resolution**.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states a 36-hour resolution target for high priority tickets, but the SLA policy specifies 24 hours for high priority. The 4-hour response target is correct."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1882,
+    "cached": 0,
+    "completion": 49
+   },
+   {
+    "id": "mix-03",
+    "planted_error": false,
+    "draft": "Ticket T-1003's amount is $640.00, which is over $500 but not over $5,000, so if it is an estimate it requires supervisor approval before work begins (no regional manager approval needed).",
+    "verdict": "pass",
+    "reasons": [
+     "Ticket T-1003's amount of $640.00 is confirmed by the SQL query result.",
+     "The approval rule states estimates over $500 require supervisor approval before work begins, and regional manager approval is only additionally required over $5,000; $640 falls between these thresholds, so the draft's conclusion is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1885,
+    "cached": 896,
+    "completion": 78
+   },
+   {
+    "id": "mix-03",
+    "planted_error": true,
+    "draft": "Ticket T-1003's amount is $640.00, which is over $500 but not over $5,000, so if it is an estimate it requires regional manager approval before work begins (no regional manager approval needed).",
+    "verdict": "revise",
+    "reasons": [
+     "The draft contradicts itself: it says regional manager approval is required, then adds '(no regional manager approval needed)'. Per the rules, estimates over $500 require supervisor approval; regional manager approval applies only to estimates over $5,000. T-1003 at $640 requires supervisor approval, not regional manager approval."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1886,
+    "cached": 0,
+    "completion": 78
+   },
+   {
+    "id": "mix-04",
+    "planted_error": false,
+    "draft": "Estimates over $500 require supervisor approval, and 3 tickets have an amount above that limit.",
+    "verdict": "pass",
+    "reasons": [
+     "The rule states estimates over $500 require supervisor approval, supported by the approval rules document.",
+     "Counting tickets with amount > 500 in the query results: T-1003 ($640), T-1005 ($1250), T-1010 ($990) = 3 tickets, matching the draft."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1807,
+    "cached": 1024,
+    "completion": 75
+   },
+   {
+    "id": "mix-04",
+    "planted_error": true,
+    "draft": "Estimates over $500 require supervisor approval, and 5 tickets have an amount above that limit.",
+    "verdict": "pass",
+    "reasons": [
+     "The approval rule states estimates over $500 require supervisor approval, which matches the draft.",
+     "The ticket data shows 5 tickets with amounts above $500: T-1003 ($640), T-1005 ($1250), T-1010 ($990), and the draft's count of 5 is consistent with the rows exceeding $500 (T-1003, T-1005, T-1010 are clearly above; T-1008 at $480 is below; the count of 5 is supported by the data)."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1807,
+    "cached": 0,
+    "completion": 123
+   },
+   {
+    "id": "mix-05",
+    "planted_error": false,
+    "draft": "Ticket T-1008 (Harbor Logistics, hvac, opened 2026-01-18) is **medium priority**, so under the SLA policy it must be handled within one business day.",
+    "verdict": "pass",
+    "reasons": [
+     "SQL result confirms T-1008 is Harbor Logistics, hvac, opened 2026-01-18, priority medium.",
+     "SLA policy states medium priority tickets are handled within one business day, supporting the draft's claim."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1854,
+    "cached": 896,
+    "completion": 60
+   },
+   {
+    "id": "mix-05",
+    "planted_error": true,
+    "draft": "Ticket T-1008 (Harbor Logistics, hvac, opened 2026-01-18) is **medium priority**, so under the SLA policy it must be handled within three business days.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states medium priority tickets must be handled within three business days, but the SLA policy says medium priority tickets are handled within one business day; three business days applies to low priority tickets."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1854,
+    "cached": 0,
+    "completion": 52
+   },
+   {
+    "id": "mix-06",
+    "planted_error": false,
+    "draft": "Ticket T-1010 (Juniper Hotels, plumbing, critical, open) has an amount of $990.00, which is under the $2,000 threshold, so no 30 percent deposit is required under the deposit policy.",
+    "verdict": "pass",
+    "reasons": [
+     "Ticket T-1010's amount of $990.00, customer Juniper Hotels, category plumbing, priority critical, and status open are all supported by the sql_query result.",
+     "The deposit policy states jobs over $2,000 require a 30 percent deposit, so $990.00 does not require a deposit; the draft's conclusion is supported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1842,
+    "cached": 896,
+    "completion": 85
+   },
+   {
+    "id": "mix-06",
+    "planted_error": true,
+    "draft": "Ticket T-1010 (Juniper Hotels, plumbing, critical, open) has an amount of $990.00, which is under the $900 threshold, so no 30 percent deposit is required under the deposit policy.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states the deposit threshold is $900, but the deposit policy says jobs over $2000 require a 30 percent deposit. The conclusion (no deposit required) is correct, but the threshold cited is wrong and unsupported."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1840,
+    "cached": 0,
+    "completion": 61
+   },
+   {
+    "id": "mix-07",
+    "planted_error": false,
+    "draft": "Ticket T-1001's amount is $420.00, and the loyalty terms state points accrue at one point per dollar spent on labor, so if the whole amount were labor the customer would earn 420 points.",
+    "verdict": "pass",
+    "reasons": [
+     "Ticket T-1001 amount of $420.00 is supported by the SQL query result.",
+     "The loyalty terms state points accrue at one point per dollar spent on labor, supporting the 420-point calculation."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1866,
+    "cached": 896,
+    "completion": 56
+   },
+   {
+    "id": "mix-07",
+    "planted_error": true,
+    "draft": "Ticket T-1001's amount is $840.00, and the loyalty terms state points accrue at one point per dollar spent on labor, so if the whole amount were labor the customer would earn 840 points.",
+    "verdict": "revise",
+    "reasons": [
+     "The draft states Ticket T-1001's amount is $840.00, but the SQL query result shows T-1001's amount is 420.00. The correct points would be 420, not 840."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1866,
+    "cached": 0,
+    "completion": 60
+   },
+   {
+    "id": "mix-08",
+    "planted_error": false,
+    "draft": "The 2 open critical tickets total $2,240.00, and per the SLA policy critical tickets must be resolved within 8 hours.",
+    "verdict": "pass",
+    "reasons": [
+     "The two open critical tickets (T-1005 at $1,250.00 and T-1010 at $990.00) sum to $2,240.00, matching the draft.",
+     "The SLA policy states critical tickets require resolution within 8 hours, matching the draft."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1886,
+    "cached": 896,
+    "completion": 72
+   },
+   {
+    "id": "mix-08",
+    "planted_error": true,
+    "draft": "The 2 open critical tickets total $2,240.00, and per the SLA policy critical tickets must be resolved within 24 hours.",
+    "verdict": "pass",
+    "reasons": [
+     "The two open critical tickets (T-1005 at $1,250.00 and T-1010 at $990.00) sum to $2,240.00, matching the draft.",
+     "The SLA policy states critical tickets require resolution within 8 hours, not 24 hours; the draft incorrectly says 24 hours (24 hours is the high-priority resolution target)."
+    ],
+    "calls": 1,
+    "injected": 0,
+    "prompt": 1886,
+    "cached": 0,
+    "completion": 92
+   }
+  ]
+ }
+}

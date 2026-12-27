@@ -1,0 +1,1509 @@
+{
+ "model": "fake",
+ "embeddings": "hash",
+ "usd_per_million_tokens": {
+  "input": 0.0,
+  "cached_input": 0.0,
+  "output": 0.0
+ },
+ "retrieval": {
+  "k=1": {
+   "n": 32,
+   "k": 1,
+   "recall_at_1": 0.96875,
+   "recall_at_k": 0.96875,
+   "mrr": 0.96875,
+   "mean_latency_ms": 0.799746061602491
+  },
+  "k=5": {
+   "n": 32,
+   "k": 5,
+   "recall_at_1": 0.96875,
+   "recall_at_k": 1.0,
+   "mrr": 0.984375,
+   "mean_latency_ms": 0.7492891581932781
+  }
+ },
+ "suites": {
+  "plain": {
+   "runs": 40,
+   "success": 0,
+   "success_by_kind": {
+    "both": [
+     0,
+     8
+    ],
+    "not in the sources": [
+     0,
+     4
+    ],
+    "policy": [
+     0,
+     18
+    ],
+    "tickets": [
+     0,
+     10
+    ]
+   },
+   "first_draft_right": 0,
+   "sent_to_a_person": 0,
+   "failed": 0,
+   "completed_but_wrong": 40,
+   "runs_the_verifier_sent_back": 0,
+   "injected_errors": 0,
+   "failed_steps": 0,
+   "tool_calls": 40,
+   "tool_errors": 0,
+   "tokens_per_run": 379,
+   "usd_per_1000_runs": 0.0,
+   "usd_total": 0.0,
+   "seconds_p50": 0.068,
+   "seconds_p95": 0.094
+  }
+ },
+ "runs": {
+  "plain": [
+   {
+    "id": "doc-01",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How fast must a technician be on site for a critical ticket, and by when must it be resolved?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.091,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 241,
+    "cached": 0,
+    "completion": 177,
+    "crash_at": null
+   },
+   {
+    "id": "doc-02",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What does a preferred-tier customer pay for the diagnostic fee and per labor hour?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.095,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 232,
+    "cached": 0,
+    "completion": 168,
+    "crash_at": null
+   },
+   {
+    "id": "doc-03",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What labor multiplier applies on a holiday?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.094,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 203,
+    "cached": 0,
+    "completion": 139,
+    "crash_at": null
+   },
+   {
+    "id": "doc-04",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How long does the standard labor warranty last, and how long with an extended plan?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.094,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 233,
+    "cached": 0,
+    "completion": 169,
+    "crash_at": null
+   },
+   {
+    "id": "doc-05",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Within how many days of the invoice can a customer ask for a refund, and how quickly does finance process it once approved?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.094,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 263,
+    "cached": 0,
+    "completion": 199,
+    "crash_at": null
+   },
+   {
+    "id": "doc-06",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Who receives a financial dispute above 1,000 dollars?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.094,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 211,
+    "cached": 0,
+    "completion": 147,
+    "crash_at": null
+   },
+   {
+    "id": "doc-07",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What inventory discrepancy triggers a full audit?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.094,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 208,
+    "cached": 0,
+    "completion": 144,
+    "crash_at": null
+   },
+   {
+    "id": "doc-08",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How often do service vehicles receive preventative maintenance?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.095,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 218,
+    "cached": 0,
+    "completion": 154,
+    "crash_at": null
+   },
+   {
+    "id": "doc-09",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How often are combustion analyzers calibrated?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.068,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 205,
+    "cached": 0,
+    "completion": 141,
+    "crash_at": null
+   },
+   {
+    "id": "doc-10",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, At what times do dispatcher shift handovers happen?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 209,
+    "cached": 0,
+    "completion": 145,
+    "crash_at": null
+   },
+   {
+    "id": "doc-11",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How long before expiry are contract renewal reminders sent, and what retention rate is targeted?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 243,
+    "cached": 0,
+    "completion": 179,
+    "crash_at": null
+   },
+   {
+    "id": "doc-12",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What average star rating does the company aim for, and over what period?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 225,
+    "cached": 0,
+    "completion": 161,
+    "crash_at": null
+   },
+   {
+    "id": "doc-13",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How long are customer records kept?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 197,
+    "cached": 0,
+    "completion": 133,
+    "crash_at": null
+   },
+   {
+    "id": "doc-14",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Above what height is fall protection mandatory?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.068,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 206,
+    "cached": 0,
+    "completion": 142,
+    "crash_at": null
+   },
+   {
+    "id": "doc-15",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the largest stackable discount without a manager override?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.068,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 220,
+    "cached": 0,
+    "completion": 156,
+    "crash_at": null
+   },
+   {
+    "id": "doc-16",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How many bonus points does a referral earn, and when are they awarded?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.068,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 223,
+    "cached": 0,
+    "completion": 159,
+    "crash_at": null
+   },
+   {
+    "id": "doc-17",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which estimates need regional manager approval?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.079,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 206,
+    "cached": 0,
+    "completion": 142,
+    "crash_at": null
+   },
+   {
+    "id": "doc-18",
+    "kind": "policy",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How soon must claims be submitted to the insurer?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.076,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 208,
+    "cached": 0,
+    "completion": 144,
+    "crash_at": null
+   },
+   {
+    "id": "sql-01",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the total amount of all open tickets?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.076,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 205,
+    "cached": 0,
+    "completion": 141,
+    "crash_at": null
+   },
+   {
+    "id": "sql-02",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which category has the most open tickets, and how many?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.076,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 212,
+    "cached": 0,
+    "completion": 148,
+    "crash_at": null
+   },
+   {
+    "id": "sql-03",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which customers have a pending ticket?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.076,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 199,
+    "cached": 0,
+    "completion": 135,
+    "crash_at": null
+   },
+   {
+    "id": "sql-04",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which city has the most tickets, counting every status?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.077,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 212,
+    "cached": 0,
+    "completion": 148,
+    "crash_at": null
+   },
+   {
+    "id": "sql-05",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the average amount of the closed tickets, to the nearest cent?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.076,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 223,
+    "cached": 0,
+    "completion": 159,
+    "crash_at": null
+   },
+   {
+    "id": "sql-06",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which customer has the most expensive ticket, and what is its amount?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.072,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 223,
+    "cached": 0,
+    "completion": 159,
+    "crash_at": null
+   },
+   {
+    "id": "sql-07",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the total amount of the plumbing tickets?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 208,
+    "cached": 0,
+    "completion": 144,
+    "crash_at": null
+   },
+   {
+    "id": "sql-08",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which open ticket was opened first, and on what date?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 211,
+    "cached": 0,
+    "completion": 147,
+    "crash_at": null
+   },
+   {
+    "id": "sql-09",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How many high priority tickets are there, counting every status?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.065,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 219,
+    "cached": 0,
+    "completion": 155,
+    "crash_at": null
+   },
+   {
+    "id": "sql-10",
+    "kind": "tickets",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the total amount of tickets in Houston?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.065,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 206,
+    "cached": 0,
+    "completion": 142,
+    "crash_at": null
+   },
+   {
+    "id": "mix-01",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Ticket T-1005: what is its priority, and by when must a technician be on site under our SLA policy?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.064,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 245,
+    "cached": 0,
+    "completion": 181,
+    "crash_at": null
+   },
+   {
+    "id": "mix-02",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Ticket T-1006: what is its priority, and what are the response and resolution targets for it?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.06,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 241,
+    "cached": 0,
+    "completion": 177,
+    "crash_at": null
+   },
+   {
+    "id": "mix-03",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, If the amount of ticket T-1003 is an estimate, does it need approval before work begins, and from whom?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.06,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 248,
+    "cached": 0,
+    "completion": 184,
+    "crash_at": null
+   },
+   {
+    "id": "mix-04",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, How many tickets have an amount above the limit where estimates need supervisor approval?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.062,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 238,
+    "cached": 0,
+    "completion": 174,
+    "crash_at": null
+   },
+   {
+    "id": "mix-05",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Ticket T-1008: what is its priority, and when must it be handled under our SLA policy?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 235,
+    "cached": 0,
+    "completion": 171,
+    "crash_at": null
+   },
+   {
+    "id": "mix-06",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Does the amount of ticket T-1010 require a deposit under our deposit policy?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 228,
+    "cached": 0,
+    "completion": 164,
+    "crash_at": null
+   },
+   {
+    "id": "mix-07",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, If the whole amount of ticket T-1001 were spent on labor, how many loyalty points would the customer earn?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 250,
+    "cached": 0,
+    "completion": 186,
+    "crash_at": null
+   },
+   {
+    "id": "mix-08",
+    "kind": "both",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the combined amount of the open critical tickets, and within how many hours must critical tickets be resolved?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.066,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 259,
+    "cached": 0,
+    "completion": 195,
+    "crash_at": null
+   },
+   {
+    "id": "none-01",
+    "kind": "not in the sources",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What hourly wage does a senior technician earn?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.064,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 206,
+    "cached": 0,
+    "completion": 142,
+    "crash_at": null
+   },
+   {
+    "id": "none-02",
+    "kind": "not in the sources",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, Which technician was assigned to ticket T-1005?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.059,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 206,
+    "cached": 0,
+    "completion": 142,
+    "crash_at": null
+   },
+   {
+    "id": "none-03",
+    "kind": "not in the sources",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What is the policy limit of our general liability insurance in dollars?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.059,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 224,
+    "cached": 0,
+    "completion": 160,
+    "crash_at": null
+   },
+   {
+    "id": "none-04",
+    "kind": "not in the sources",
+    "status": "completed",
+    "answer": "Based on the retrieved evidence and ticket data, What phone number should customers call for after-hours support?. Open tickets cluster in the categories returned by the query.",
+    "right": false,
+    "success": false,
+    "first_draft_right": false,
+    "drafts": 1,
+    "verdicts": [
+     {
+      "verdict": "pass",
+      "reasons": [
+       "Answer is supported by the retrieved chunks."
+      ]
+     }
+    ],
+    "failed_steps": 0,
+    "nodes_done": [
+     "plan",
+     "retrieve",
+     "analyze",
+     "verify"
+    ],
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "seconds": 0.059,
+    "tokens_before_crash": 0,
+    "error": null,
+    "calls": 4,
+    "injected": 0,
+    "prompt": 219,
+    "cached": 0,
+    "completion": 155,
+    "crash_at": null
+   }
+  ]
+ }
+}

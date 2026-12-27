@@ -23,7 +23,7 @@ class SummarizerAgent:
                 "role": "system",
                 "content": (
                     "[SUMMARIZE] Condense the answer into an executive summary and "
-                    "list the source documents used."
+                    "list the source documents used. Do not add facts."
                 ),
             },
             {"role": "user", "content": f"ANSWER: {answer}\nSOURCES: {sources}"},

@@ -7,10 +7,12 @@ pgvector retrieval quality is measurable offline with no API key.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import math
 import re
-from typing import Protocol
+from functools import lru_cache
+from typing import Any, Protocol
 
 from agentmesh.config import get_settings
 
@@ -32,6 +34,7 @@ class EmbeddingProvider(Protocol):
     """Interface for embedding backends."""
 
     dim: int
+    name: str
 
     async def embed(self, texts: list[str]) -> list[list[float]]:  # pragma: no cover
         ...
@@ -58,6 +61,7 @@ class FakeEmbedder:
 
     def __init__(self, dim: int = 256) -> None:
         self.dim = dim
+        self.name = "hash"
 
     def embed_one(self, text: str) -> list[float]:
         vec = [0.0] * self.dim
@@ -95,7 +99,7 @@ class OpenAIEmbedder:
         from openai import AsyncOpenAI
 
         self._client = AsyncOpenAI(api_key=api_key or "not-needed", base_url=base_url)
-        self.model = model
+        self.model = self.name = model
         self.dim = dim
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
@@ -105,15 +109,46 @@ class OpenAIEmbedder:
         return [item.embedding for item in response.data]
 
 
+@lru_cache
+def _sentence_model(name: str) -> Any:
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(name, device="cpu")
+
+
+class LocalEmbedder:
+    """Sentence-transformers model on this computer (``pip install -e .[local]``)."""
+
+    def __init__(self, model: str, dim: int) -> None:
+        self._model = _sentence_model(model)
+        self.name = model
+        self.dim = dim
+        size = self._model.get_embedding_dimension()
+        if size != dim:
+            raise ValueError(f"{model} makes {size} numbers; set AGENTMESH_EMBEDDING_DIM={size}")
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
+        vectors = await asyncio.to_thread(self._model.encode, texts, normalize_embeddings=True)
+        return [[float(x) for x in vector] for vector in vectors]
+
+
 def get_embedder() -> EmbeddingProvider:
     """Return the configured embedding provider."""
 
     settings = get_settings()
-    if settings.use_fake_provider:
+    kind = settings.embeddings or ("hash" if settings.use_fake_provider else "openai")
+    if kind == "hash":
         return FakeEmbedder(dim=settings.embedding_dim)
+    if kind == "local":
+        return LocalEmbedder(
+            settings.embedding_model or "sentence-transformers/all-MiniLM-L6-v2",
+            settings.embedding_dim,
+        )
+    if kind != "openai":
+        raise ValueError(f"AGENTMESH_EMBEDDINGS must be hash, openai or local, not {kind!r}")
     return OpenAIEmbedder(
         api_key=settings.openai_api_key,
         base_url=settings.openai_base_url,
-        model="text-embedding-3-small",
+        model=settings.embedding_model or "text-embedding-3-small",
         dim=settings.embedding_dim,
     )

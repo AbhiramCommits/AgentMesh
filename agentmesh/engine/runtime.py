@@ -26,6 +26,7 @@ class Runtime:
     health: HealthTracker
     supervisor: Supervisor
     default_model: str = "fake-model"
+    fallback_model: str = "fake-model"
 
     @classmethod
     def build(
@@ -47,4 +48,11 @@ class Runtime:
             health=health,
             supervisor=Supervisor(agents, health),
             default_model=settings.model,
+            fallback_model=settings.fallback_model,
         )
+
+    def model_names(self, models: list[str]) -> list[str]:
+        """Turn a node's ``default`` and ``fallback`` entries into configured model names."""
+
+        known = {"default": self.default_model, "fallback": self.fallback_model}
+        return [known.get(m, m) for m in models] or [self.default_model]
